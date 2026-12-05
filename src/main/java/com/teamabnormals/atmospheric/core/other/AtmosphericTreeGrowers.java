@@ -1,6 +1,6 @@
 package com.teamabnormals.atmospheric.core.other;
 
-import com.teamabnormals.atmospheric.core.registry.AtmosphericFeatures.AtmosphericConfiguredFeatures;
+import com.teamabnormals.atmospheric.core.registry.datapack.AtmosphericConfiguredFeatures;
 import net.minecraft.world.level.block.grower.TreeGrower;
 
 import java.util.Optional;

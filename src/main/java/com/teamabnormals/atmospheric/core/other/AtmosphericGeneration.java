@@ -7,7 +7,7 @@ import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
 
-import static com.teamabnormals.atmospheric.core.registry.AtmosphericFeatures.AtmosphericPlacedFeatures.*;
+import static com.teamabnormals.atmospheric.core.registry.datapack.AtmosphericPlacedFeatures.*;
 
 public class AtmosphericGeneration {
 
@@ -122,11 +122,16 @@ public class AtmosphericGeneration {
 		generation.addFeature(Decoration.VEGETAL_DECORATION, !snowy ? VegetationPlacements.PATCH_DEAD_BUSH_BADLANDS : PATCH_DEAD_BUSH_LAUREL_FOREST);
 		BiomeDefaultFeatures.addDefaultMushrooms(generation);
 		BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
-
-		generation.addFeature(Decoration.VEGETAL_DECORATION, !snowy ? PATCH_ARID_SPROUTS : PATCH_ARID_SPROUTS_RARE);
+		if (!snowy) {
+			generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_ARID_SPROUTS);
+			generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_SCRUBLAND);
+			generation.addFeature(Decoration.VEGETAL_DECORATION, FLOWER_SCRUBLAND);
+		} else {
+			generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_ARID_SPROUTS_RARE);
+			generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_SCRUBLAND_SNOWY);
+			generation.addFeature(Decoration.VEGETAL_DECORATION, FLOWER_SCRUBLAND_RARE);
+		}
 		generation.addFeature(Decoration.VEGETAL_DECORATION, DRAGON_ROOTS);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_SCRUBLAND);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, FLOWER_SCRUBLAND);
 		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_CACTUS_SCRUBLAND);
 		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_BARREL_CACTUS_SCRUBLAND);
 	}

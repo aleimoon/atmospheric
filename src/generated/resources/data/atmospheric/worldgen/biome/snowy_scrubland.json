@@ -78,9 +78,9 @@
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "atmospheric:patch_arid_sprouts_rare",
+      "atmospheric:trees_scrubland_snowy",
+      "atmospheric:flower_scrubland_rare",
       "atmospheric:dragon_roots",
-      "atmospheric:trees_scrubland",
-      "atmospheric:flower_scrubland",
       "atmospheric:patch_cactus_scrubland",
       "atmospheric:patch_barrel_cactus_scrubland"
     ],
