@@ -52,7 +52,7 @@ public class AtmosphericEvents {
 
 	@SubscribeEvent
 	public static void onLivingAttack(LivingIncomingDamageEvent event) {
-		if (event.getEntity().getType().is(AtmosphericEntityTypeTags.CACTUS_IMMUNE) && event.getSource().is(DamageTypes.CACTUS)) {
+		if (event.getEntity().getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_CACTUS) && event.getSource().is(DamageTypes.CACTUS)) {
 			event.setCanceled(true);
 		}
 	}

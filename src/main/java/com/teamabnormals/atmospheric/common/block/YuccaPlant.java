@@ -30,7 +30,7 @@ public interface YuccaPlant {
 		VoxelShape collision = state.getShape(level, pos, CollisionContext.empty()).move(pos.getX(), pos.getY(), pos.getZ());
 		boolean colliding = entity.getBoundingBox().intersects(collision.bounds().inflate(1.0E-7D));
 
-		if (colliding && entity instanceof LivingEntity living && !entity.getType().is(AtmosphericEntityTypeTags.YUCCA_IMMUNE)) {
+		if (colliding && entity instanceof LivingEntity living && !entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_YUCCA)) {
 			if (!level.isClientSide && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
 				double d0 = Math.abs(entity.getX() - entity.xOld);
 				double d1 = Math.abs(entity.getZ() - entity.zOld);
@@ -57,10 +57,10 @@ public interface YuccaPlant {
 	}
 
 	default PathType getYuccaPathType(@Nullable Mob entity) {
-		return entity != null && entity.getType().is(AtmosphericEntityTypeTags.YUCCA_IMMUNE) ? null : PathType.DAMAGE_OTHER;
+		return entity != null && entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_YUCCA) ? null : PathType.DAMAGE_OTHER;
 	}
 
 	default PathType getYuccaAdjacentPathType(@Nullable Mob entity) {
-		return entity != null && entity.getType().is(AtmosphericEntityTypeTags.YUCCA_IMMUNE) ? null : PathType.DANGER_OTHER;
+		return entity != null && entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_YUCCA) ? null : PathType.DANGER_OTHER;
 	}
 }

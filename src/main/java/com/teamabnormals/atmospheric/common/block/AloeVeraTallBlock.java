@@ -83,7 +83,7 @@ public class AloeVeraTallBlock extends DoublePlantBlock implements BonemealableB
 	@Override
 	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
 		if (entity instanceof LivingEntity) {
-			if (!entity.getType().is(AtmosphericEntityTypeTags.ALOE_IMMUNE)) {
+			if (!entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_ALOE)) {
 				entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75D, 0.8F));
 			}
 
@@ -100,7 +100,7 @@ public class AloeVeraTallBlock extends DoublePlantBlock implements BonemealableB
 					level.addParticle(AtmosphericParticleTypes.ALOE_BLOSSOM.get(), x, y, z, 0.03D, 0.0D, 0.03D);
 			}
 
-			if (!level.isClientSide && state.getValue(AGE) > 3 && random.nextFloat() <= 0.4 && state.getValue(HALF) == DoubleBlockHalf.LOWER && !entity.getType().is(AtmosphericEntityTypeTags.ALOE_IMMUNE)) {
+			if (!level.isClientSide && state.getValue(AGE) > 3 && random.nextFloat() <= 0.4 && state.getValue(HALF) == DoubleBlockHalf.LOWER && !entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_ALOE)) {
 				entity.makeStuckInBlock(state, new Vec3(0.2F, 0.2D, 0.2F));
 				entity.hurt(AtmosphericDamageTypes.aloeLeaves(level), 1.0F);
 				if (entity instanceof ServerPlayer serverPlayer) {

@@ -129,7 +129,7 @@ public class BarrelCactusBlock extends Block implements BonemealableBlock {
 
 	@Override
 	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-		if (!entity.getType().is(AtmosphericEntityTypeTags.CACTUS_IMMUNE) && state.getValue(AGE) > 0) {
+		if (!entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_CACTUS) && state.getValue(AGE) > 0) {
 			if (entity instanceof LivingEntity living && state.getValue(AGE) != 0) {
 				living.addEffect(new MobEffectInstance(AtmosphericMobEffects.WORSENING, ((state.getValue(AGE) + 1) * 40)));
 			}
@@ -163,13 +163,13 @@ public class BarrelCactusBlock extends Block implements BonemealableBlock {
 	@Nullable
 	@Override
 	public PathType getBlockPathType(BlockState state, BlockGetter world, BlockPos pos, @Nullable Mob entity) {
-		return entity != null && entity.getType().is(AtmosphericEntityTypeTags.CACTUS_IMMUNE) ? null : PathType.DAMAGE_OTHER;
+		return entity != null && entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_CACTUS) ? null : PathType.DAMAGE_OTHER;
 	}
 
 	@Nullable
 	@Override
 	public PathType getAdjacentBlockPathType(BlockState state, BlockGetter world, BlockPos pos, @Nullable Mob entity, PathType originalType) {
-		return entity != null && entity.getType().is(AtmosphericEntityTypeTags.CACTUS_IMMUNE) ? null : PathType.DANGER_OTHER;
+		return entity != null && entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_CACTUS) ? null : PathType.DANGER_OTHER;
 	}
 
 	@Override

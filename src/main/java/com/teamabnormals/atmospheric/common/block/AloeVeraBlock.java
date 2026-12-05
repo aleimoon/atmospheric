@@ -97,7 +97,7 @@ public class AloeVeraBlock extends BushBlock implements BonemealableBlock {
 
 	@Override
 	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-		if (entity instanceof LivingEntity && !entity.getType().is(AtmosphericEntityTypeTags.ALOE_IMMUNE)) {
+		if (entity instanceof LivingEntity && !entity.getType().is(AtmosphericEntityTypeTags.IMMUNE_TO_ALOE)) {
 			double chance = 0.1F;
 			if (state.getValue(AGE) == 4) chance = 0.2F;
 			if (state.getValue(AGE) == 5) chance = 0.4F;

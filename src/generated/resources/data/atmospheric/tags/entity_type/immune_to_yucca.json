@@ -1,6 +1,6 @@
 {
   "values": [
     "minecraft:bee",
-    "#atmospheric:dunes_plants_immune"
+    "#atmospheric:immune_to_dunes_plants"
   ]
 }
