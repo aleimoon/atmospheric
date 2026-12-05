@@ -1,8 +1,6 @@
 {
   "values": [
     "minecraft:bee",
-    "minecraft:husk",
-    "minecraft:camel",
-    "atmospheric:cochineal"
+    "#atmospheric:dunes_plants_immune"
   ]
 }

@@ -9,6 +9,7 @@ public class AtmosphericEntityTypeTags {
 	public static final TagKey<EntityType<?>> YUCCA_IMMUNE = entityTypeTag("yucca_immune");
 	public static final TagKey<EntityType<?>> CACTUS_IMMUNE = entityTypeTag("cactus_immune");
 	public static final TagKey<EntityType<?>> ALOE_IMMUNE = entityTypeTag("aloe_immune");
+	public static final TagKey<EntityType<?>> DUNES_PLANTS_IMMUNE = entityTypeTag("dunes_plants_immune");
 
 	private static TagKey<EntityType<?>> entityTypeTag(String name) {
 		return TagUtil.entityTypeTag(Atmospheric.MOD_ID, name);

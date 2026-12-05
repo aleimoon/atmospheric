@@ -26,9 +26,10 @@ public class AtmosphericEntityTypeTagsProvider extends EntityTypeTagsProvider {
 		this.tag(EntityTypeTags.AXOLOTL_HUNT_TARGETS).add(TETRA.get());
 		this.tag(EntityTypeTags.NOT_SCARY_FOR_PUFFERFISH).add(TETRA.get());
 		this.tag(EntityTypeTags.AQUATIC).add(TETRA.get());
-		this.tag(AtmosphericEntityTypeTags.ALOE_IMMUNE).add(EntityType.BEE, EntityType.HUSK, EntityType.CAMEL, COCHINEAL.get());
-		this.tag(AtmosphericEntityTypeTags.YUCCA_IMMUNE).add(EntityType.BEE, EntityType.HUSK, EntityType.CAMEL, COCHINEAL.get());
-		this.tag(AtmosphericEntityTypeTags.CACTUS_IMMUNE).add(EntityType.HUSK, EntityType.CAMEL, COCHINEAL.get());
+		this.tag(AtmosphericEntityTypeTags.DUNES_PLANTS_IMMUNE).add(EntityType.HUSK, EntityType.CAMEL, COCHINEAL.get());
+		this.tag(AtmosphericEntityTypeTags.ALOE_IMMUNE).add(EntityType.BEE).addTag(AtmosphericEntityTypeTags.DUNES_PLANTS_IMMUNE);
+		this.tag(AtmosphericEntityTypeTags.YUCCA_IMMUNE).add(EntityType.BEE).addTag(AtmosphericEntityTypeTags.DUNES_PLANTS_IMMUNE);
+		this.tag(AtmosphericEntityTypeTags.CACTUS_IMMUNE).addTag(AtmosphericEntityTypeTags.DUNES_PLANTS_IMMUNE);
 		this.tag(EntityTypeTags.IMPACT_PROJECTILES).add(PASSION_FRUIT_SEED.get());
 	}
 }
