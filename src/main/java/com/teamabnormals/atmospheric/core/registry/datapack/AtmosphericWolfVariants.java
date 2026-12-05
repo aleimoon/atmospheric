@@ -1,6 +1,7 @@
 package com.teamabnormals.atmospheric.core.registry.datapack;
 
 import com.teamabnormals.atmospheric.core.Atmospheric;
+import com.teamabnormals.atmospheric.core.other.tags.AtmosphericBiomeTags;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -18,10 +19,10 @@ public class AtmosphericWolfVariants {
 	public static final ResourceKey<WolfVariant> MASKED = create("masked");
 
 	public static void bootstrap(BootstrapContext<WolfVariant> context) {
-		register(context, BUSH, "wolf_bush", AtmosphericBiomes.RAINFOREST);
+		register(context, BUSH, "wolf_bush", AtmosphericBiomeTags.SPAWNS_BUSH_WOLVES);
 		register(context, CREAM, "wolf_cream", AtmosphericBiomes.LAUREL_FOREST);
 		register(context, GOLDEN, "wolf_golden", AtmosphericBiomes.ASPEN_PARKLAND);
-		register(context, MANED, "wolf_maned", AtmosphericBiomes.SPARSE_RAINFOREST);
+		register(context, MANED, "wolf_maned", AtmosphericBiomeTags.SPAWNS_MANED_WOLVES);
 		register(context, MASKED, "wolf_masked", AtmosphericBiomes.KOUSA_JUNGLE);
 	}
 
